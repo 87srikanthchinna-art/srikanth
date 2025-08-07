@@ -1,0 +1,37 @@
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Assignment1 {
+
+	public static void main(String[] args) throws InterruptedException {
+		// TODO Auto-generated method stub
+		WebDriver driver=new ChromeDriver();
+		
+		driver.get("https://the-internet.herokuapp.com/login");
+		driver.findElement(By.id("username")).sendKeys("tomsmith");
+		driver.findElement(By.name("password")).sendKeys("SuperSecretPassword!");
+		driver.findElement(By.className("radius")).click();
+		Thread.sleep(5000);
+		System.out.println(driver.findElement(By.xpath("//div[@class='flash success']")).getText());
+		Thread.sleep(5000);
+		//driver.manage().window().setSize(300);
+		System.out.println(driver.findElement(By.xpath("//div[@class='flash success']")).getCssValue("border-color"));
+		Thread.sleep(3000);
+		
+	//	 driver.switchTo().alert().accept();
+		 
+		 driver.findElement(By.xpath("//i[@class='icon-2x icon-signout']")).click();
+		 
+			System.out.println(driver.findElement(By.xpath("//div[@class='flash success']")).getText());
+
+		
+
+		driver.close();
+		
+
+	}
+
+}
